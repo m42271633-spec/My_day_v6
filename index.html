@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="description" content="MY DAY - نظامك اليومي للعبادة والصحة والتعلم والانضباط">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MY DAY</title>
+<style>
+:root{--bg:#11110f;--panel:#201f1a;--panel2:#29271f;--gold:#d9b45b;--gold2:#f0d58e;--muted:#b8b09d;--line:#484235;--green:#8ac49a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4eedf;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:18px 15px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 20px}
+.brand{font-size:29px;font-weight:850;letter-spacing:2px;color:var(--gold)}.tag{font-size:11px;color:var(--muted);letter-spacing:1px}
+.crown{border:1px solid #806b3b;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:var(--gold);font-size:20px}
+.hero{background:linear-gradient(135deg,#29261d,#191813);border:1px solid #50452e;border-radius:22px;padding:18px;margin-bottom:14px}
+.eyebrow{font-size:12px;color:var(--gold)}h1{font-size:23px;margin:8px 0 15px}.progressrow{display:flex;justify-content:space-between;align-items:end}.percent{font-size:30px;color:var(--gold2);font-weight:800}
+.bar{height:9px;background:#4a4435;border-radius:30px;overflow:hidden;margin:9px 0}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a98639,#f0d58e);border-radius:30px;transition:width .25s}
+.muted{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}.stat strong{display:block;color:var(--gold2);font-size:22px;margin:4px 0}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}
+.nav button{background:#1b1a16;border:1px solid var(--line);border-radius:12px;color:#d8d0bd;padding:11px 5px;font-size:13px}
+.nav button.active{background:var(--gold);color:#17150f;border-color:var(--gold);font-weight:800}
+h2{font-size:18px;color:var(--gold2);margin:18px 2px 10px}.section{display:none}.section.active{display:block}
+.card{margin:10px 0}.card h3{margin:0 0 12px;font-size:15px;color:var(--gold2)}
+.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #39362c;font-size:14px}.task:last-child{border:0}
+.task input{accent-color:var(--gold);width:18px;height:18px}
+input[type=number],input[type=time],input[type=text],textarea{width:100%;background:#15140f;color:#f4eedf;border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
+textarea{min-height:90px;resize:vertical}.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.btn{background:var(--gold);color:#17150f;border:0;border-radius:11px;padding:11px 13px;font-weight:750}.btn.secondary{background:#302d23;color:var(--gold2);border:1px solid var(--line)}.btn.small{padding:9px}
+.waterbig{font-size:28px;color:var(--gold2);font-weight:800}.waterbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pill{display:inline-block;background:#302b1d;color:var(--gold2);padding:5px 9px;border-radius:30px;font-size:11px}
+.goal{display:flex;gap:8px;align-items:center;margin:8px 0}.goal input{flex:1}.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.prayer-time{background:#171610;border:1px solid #393529;border-radius:12px;padding:10px}.prayer-time b{display:block;color:var(--gold2);font-size:17px;margin-top:4px}.assistant-msg{background:#171610;border:1px solid #4a402b;border-radius:13px;padding:13px;line-height:1.8}.small-note{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#827b6a;font-size:11px;margin:25px 0 0}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.nav{grid-template-columns:repeat(4,1fr)}}
+
+/* MY DAY premium identity refresh — preserves all existing app behavior */
+:root{--bg:#020b0c;--panel:#091718;--panel2:#102122;--gold:#c89a35;--gold2:#f4d47b;--muted:#aebbb2;--line:#29403b;--green:#8ac49a;--goldGlow:rgba(226,184,83,.22)}
+body{background:radial-gradient(ellipse at 50% -18%,#24443c 0%,#0a1a1a 35%,#02090b 76%);color:#f8f0dc}
+.app{max-width:780px;padding:16px 14px calc(108px + env(safe-area-inset-bottom))}
+header{align-items:center;margin:3px 0 17px;padding:7px 2px 13px;border-bottom:1px solid rgba(217,173,69,.24)}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:31px;font-weight:900;letter-spacing:2.4px;color:#f4d17c;text-shadow:0 1px 0 #6b4b16,0 0 18px rgba(217,173,69,.22)}
+.tag{font-size:9px;letter-spacing:1.25px;color:#b9a77c}
+.crown{width:54px;height:54px;border:1px solid #a98232;border-radius:16px;background:linear-gradient(145deg,#1c3931,#0a1718);box-shadow:inset 0 0 16px #000,0 4px 18px #0008;color:#f5d887;font-size:25px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,rgba(29,66,56,.96),rgba(16,43,40,.97) 45%,rgba(12,27,29,.99) 100%);border:1px solid rgba(224,184,91,.66);border-radius:23px;padding:19px;box-shadow:0 12px 30px #0008,inset 0 1px 0 #f6d88b22}
+.hero:after{content:'♛';position:absolute;left:14px;top:8px;font-size:70px;line-height:1;color:#d9ad45;opacity:.075;pointer-events:none}
+.eyebrow{font-size:12px;color:#e6c77d}h1{font-size:24px;margin:9px 0 16px;color:#fff4d7}.percent{font-size:32px;color:#f5d887}
+.bar{height:9px;background:#39301d;border:1px solid #5e4a25}.bar>i{background:linear-gradient(90deg,#9d7225,#f9df91,#c28e2d);box-shadow:0 0 12px #d9ad4566}
+.stats{gap:9px;margin:12px 0}.stat,.card{background:linear-gradient(145deg,#142725 0%,#0a191a 52%,#071112 100%);border:1px solid #51452d;border-radius:19px;box-shadow:0 7px 18px #0005,inset 0 1px 0 #f3d88b0c}.stat{padding:14px}.stat strong{color:#f5d887}
+.nav{gap:8px;margin:15px 0 18px}.nav button{background:linear-gradient(145deg,#17302b 0%,#0b1b1c 55%,#071112 100%);border:1px solid #51452d;border-radius:14px;color:#e1d5b9;padding:12px 5px;font-size:13px;min-height:47px;transition:.2s}.nav button.active{background:linear-gradient(135deg,#f0d17b,#c99c3d);color:#17120a;border-color:#f0d17b;box-shadow:0 4px 15px #d9ad4530}
+h2{font-size:19px;color:#f3d486;margin:20px 3px 11px}.card{padding:16px;margin:11px 0}.card h3{color:#f0d181;font-size:15px}
+.task{border-bottom-color:#373023}.task input{accent-color:#d9ad45}
+input[type=number],input[type=time],input[type=text],textarea{background:#061112;border-color:#355149;border-radius:12px;color:#fff5dc}
+.btn{background:linear-gradient(135deg,#f0d17b,#c99b3c);box-shadow:0 3px 10px #0005}.btn.secondary{background:linear-gradient(135deg,#17332e,#0b1a1b);color:#f0d181;border-color:#486657}
+.pill{background:#3a2e17;color:#f5d887}.prayer-time,.assistant-msg{background:#0a1a1b;border-color:#3a594e;border-radius:14px}
+footer{color:#a99974;letter-spacing:.4px}
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1b4038,#061112 68%);transition:opacity .55s ease,visibility .55s ease;padding:24px}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#splash .splash-inner{width:min(82vw,390px);text-align:center}
+#splash img{display:block;width:100%;border-radius:28px;box-shadow:0 18px 55px #000b,0 0 35px #d9ad4522}
+#splash p{color:#e5c777;font-family:Georgia,serif;font-size:15px;letter-spacing:1.4px;margin:18px 0 0}
+@media(max-width:390px){.app{padding-left:11px;padding-right:11px}.nav button{font-size:12px;padding:10px 3px}.brand{font-size:28px}}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* V6 premium petrol-gold system */
+:root{--bg:#020b0c;--panel:#0b1b1c;--panel2:#102725;--gold:#c99a36;--gold2:#f6d985;--muted:#b6c1b8;--line:#315047}
+.hero,.card,.stat{background:linear-gradient(135deg,rgba(28,64,55,.88),rgba(9,25,27,.98) 62%,rgba(5,15,18,.99));border-color:rgba(214,174,83,.42)}
+.hero{box-shadow:0 16px 40px #0009,inset 0 1px 0 rgba(255,230,160,.14)}
+.brand{background:linear-gradient(110deg,#fff0b5 0%,#c38a27 27%,#ffe9a2 48%,#a97720 72%,#f6d98a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 20px rgba(222,177,76,.12)}
+.nav button.active,.btn{background:linear-gradient(115deg,#8c6420 0%,#e9c56c 30%,#f8e4a0 48%,#bd8a2d 72%,#e4bd60 100%);color:#111a16;border-color:#e8c56b}
+.card h3,h2,.percent,.stat strong{color:#f3d486}
+.chat-messages{display:flex;flex-direction:column;gap:9px;max-height:390px;overflow:auto;padding:4px 0 12px}
+.chat-bubble{padding:12px 14px;border-radius:15px;line-height:1.8;white-space:pre-wrap;max-width:94%;font-size:14px}
+.chat-bubble.bot{background:linear-gradient(140deg,#17352f,#0c2021);border:1px solid #45644f;align-self:flex-start}
+.chat-bubble.user{background:linear-gradient(120deg,#72531f,#c99a36);color:#17140d;align-self:flex-end}
+.chat-bubble.wait{opacity:.7}
+.workout-day{border:1px solid #3b5b4e;background:linear-gradient(135deg,#112a26,#081819);border-radius:14px;padding:12px;margin:10px 0}
+.workout-day-head{display:flex;gap:8px;align-items:center;margin-bottom:8px}.workout-day-head input{font-weight:800;color:#f4d47b}
+.workout-day textarea{min-height:85px}
+.workout-day .remove-day{flex:0 0 auto}
+.streak-number{font-size:34px;font-weight:900;color:#f6d985;text-shadow:0 0 18px rgba(222,177,76,.2)}
+select{width:100%;background:#071516;color:#f6edda;border:1px solid #456252;border-radius:11px;padding:11px}
+@media(min-width:600px){.nav{grid-template-columns:repeat(5,1fr)}}
+
+</style>
+</head>
+<body>
+<div id="splash" aria-label="MY DAY"><div class="splash-inner"><img src="myday-logo.webp" alt="MY DAY"><p>YOUR LIFE · YOUR DISCIPLINE · YOUR GROWTH</p></div></div>
+<div class="app">
+<header><div><div class="brand">MY DAY</div><div class="tag">YOUR LIFE · YOUR DISCIPLINE · YOUR GROWTH</div></div><div class="crown">♛</div></header>
+<div class="hero">
+<div class="eyebrow" id="today"></div><h1>ابدأ يومك بقوة.</h1>
+<div class="progressrow"><span class="muted">إنجازات اليوم</span><span class="percent" id="percent">0%</span></div>
+<div class="bar"><i id="progress"></i></div><div class="muted" id="count">0 من 12 مهمة مكتملة</div>
+</div>
+<div class="stats">
+<div class="stat"><span class="muted">💧 الماء</span><strong id="waterStat">0.00 L</strong><span class="muted">من 3 لتر</span></div>
+<div class="stat"><span class="muted">👣 هدف الخطوات</span><strong id="stepsStat">10,000</strong><span class="muted">خطوة</span></div>
+<div class="stat"><span class="muted">📖 ورد القرآن</span><strong id="pagesStat">5 صفحات</strong><span class="muted">الهدف اليومي</span></div>
+<div class="stat"><span class="muted">🌙 النوم</span><strong id="sleepStat">22:00</strong><span class="muted" id="wakeStat">القيام 05:00</span></div>
+</div>
+<nav class="nav">
+<button class="active" data-tab="home">الرئيسية</button><button data-tab="worship">العبادة</button><button data-tab="health">الصحة</button><button data-tab="workout">الرياضة</button><button data-tab="sleep">النوم</button><button data-tab="learn">التعلم</button><button data-tab="assistant">مساعدي</button><button data-tab="stats">إنجازاتي</button><button data-tab="account">حسابي</button>
+</nav>
+
+<section class="section active" id="home">
+<h2>لوحة يومك</h2>
+<div class="card"><h3>🎯 أهم 3 أهداف اليوم</h3><div id="goals"></div><p class="small-note">حدد أهم ثلاث نتائج تريد إنجازها اليوم.</p></div>
+<div class="card"><h3>🕌 مواقيت الصلاة</h3><div class="row"><span id="prayerCity" class="muted">لم يتم تحديد موقعك بعد</span><button class="btn small" id="locatePrayer">تحديد موقعي</button></div><div id="prayerTimes" class="prayer-grid" style="margin-top:10px"><div class="muted">اضغط «تحديد موقعي» لجلب المواقيت.</div></div><p class="small-note">تحتاج اتصالاً بالإنترنت أول مرة لجلب المواقيت؛ تُحفظ آخر مواقيت محمّلة على جهازك.</p></div>
+<div class="card"><h3>🕌 العبادة</h3><div id="homePrayer"></div></div>
+<div class="card"><h3>📖 القرآن والأذكار</h3><div id="homeWorship"></div></div>
+<div class="card"><h3>💪 الرياضة</h3><div id="homeSport"></div></div>
+<div class="card"><h3>🧠 التعلم والتطوير</h3><div id="homeLearn"></div></div>
+<div class="card"><h3>🌙 النوم</h3><div id="homeSleep"></div></div>
+</section>
+
+<section class="section" id="worship">
+<h2>العبادة اليومية</h2>
+<div class="card"><h3>الصلوات الخمس</h3><div id="prayers"></div></div>
+<div class="card"><h3>📖 ورد القرآن</h3>
+<div class="task"><label><input type="checkbox" data-task="ورد القرآن"> أنجزت ورد القرآن اليوم</label></div>
+<div class="field"><label>عدد الصفحات المستهدف</label><input id="pages" type="number" min="1" max="100" value="5"></div>
+</div>
+<div class="card"><h3>🤲 الأذكار</h3><div id="adhkar"></div></div>
+</section>
+
+<section class="section" id="health">
+<h2>الصحة واللياقة</h2>
+<div class="card"><h3>💧 شرب الماء</h3><div class="waterbig"><span id="waterAmount">0</span> / 3000 مل</div><div class="bar"><i id="waterProgress"></i></div><div class="muted" id="waterRemain">المتبقي 3000 مل</div>
+<div class="waterbtns"><button class="btn" data-water="250">+250 مل</button><button class="btn" data-water="500">+500 مل</button><button class="btn secondary" data-water="1000">+1 لتر</button></div><button class="btn secondary small" id="resetWater" style="margin-top:8px;width:100%">تصفير كمية الماء</button>
+<p class="muted">3 لتر هدف مبدئي قابل للتعديل حسب احتياج جسمك والطقس والنشاط.</p></div>
+<div class="card"><h3>👟 الحركة اليومية</h3><div id="sports"></div><div class="field"><label>هدف الخطوات اليومي</label><input id="steps" type="number" min="0" value="10000"></div><button class="btn secondary" data-goto="workout" style="width:100%">افتح خطط الرياضة</button></div>
+</section>
+
+<section class="section" id="workout">
+<h2>خطتك الرياضية</h2>
+<div class="card"><h3>اختار أسلوب تدريبك</h3><div class="row"><button class="btn" id="gymMode">النادي الرياضي</button><button class="btn secondary" id="homeMode">تمارين منزلية</button></div><div class="field"><label>مستوى التدريب</label><select id="workoutLevel"><option value="beginner">مبتدئ</option><option value="intermediate">متوسط</option><option value="advanced">متقدم</option></select></div><div class="field"><label>عدد أيام التدريب</label><select id="workoutDays"><option value="3">3 أيام</option><option value="4">4 أيام</option><option value="5">5 أيام</option></select></div><div class="field"><label>هدفك</label><select id="workoutGoal"><option value="strength">زيادة القوة والعضلات</option><option value="fitness">لياقة عامة</option><option value="fatloss">خفض الدهون</option><option value="mobility">مرونة وحركة</option></select></div><button class="btn" id="applyWorkout" style="width:100%">إنشاء / تحديث الجدول</button></div>
+<div class="card"><h3>جدولك القابل للتعديل</h3><p class="muted">غيّر أسماء الأيام والتمارين، أضف يوم صدر إضافي أو احذف أي يوم. الجدول محفوظ في حسابك/جهازك.</p><div id="workoutPlan"></div><div class="row" style="margin-top:10px"><button class="btn" id="addWorkoutDay">+ إضافة يوم</button><button class="btn secondary" id="resetWorkout">استعادة الجدول المقترح</button></div></div>
+<div class="card"><h3>إنجاز التمرين</h3><div id="workoutChecks"></div><p class="small-note">ابدأ تدريجياً، واترك وقتاً للتعافي. أوقف التمرين عند الألم الحاد أو الدوخة.</p></div>
+</section>
+<section class="section" id="sleep">
+<h2>تنظيم النوم والاستيقاظ</h2>
+<div class="card">
+<div class="field"><label>موعد النوم</label><input type="time" id="sleepTime" value="22:00"></div>
+<div class="field"><label>موعد الاستيقاظ</label><input type="time" id="wakeTime" value="05:00"></div>
+<div id="sleepDuration" class="pill">المدة المخططة: 7 ساعات</div>
+<div id="sleepTasks" style="margin-top:12px"></div>
+<p class="muted">استهدف 7–9 ساعات نوم، واضبط وقت الاستيقاظ بناءً على كفاية النوم.</p>
+</div>
+</section>
+
+<section class="section" id="learn">
+<h2>التعلم والتطوير</h2>
+<div class="card"><h3>🧠 عادات المعرفة</h3><div id="learning"></div>
+<div class="field"><label>ملاحظات اليوم وما تعلمته</label><textarea id="reflection" placeholder="ما الذي أنجزته؟ وما الذي تريد تحسينه غداً؟"></textarea></div>
+</div>
+</section>
+
+<section class="section" id="assistant">
+<h2>مساعد MY DAY الذكي</h2>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>✦ مساعدك الشخصي المتصل بالإنترنت</h3><span class="pill" id="aiStatus">جاهز للمحادثة</span></div><div id="chatMessages" class="chat-messages"><div class="chat-bubble bot">مرحباً بك. اسألني عن الرياضة أو تنظيم يومك أو التعلم أو أي موضوع تريد فهمه. أستطيع البحث عن المعلومات الحديثة عند الحاجة.</div></div><form id="chatForm"><div class="field"><label for="chatInput">اكتب سؤالك</label><textarea id="chatInput" rows="3" maxlength="4000" placeholder="مثلاً: اعمل لي خطة أسبوعية متوازنة..." required></textarea></div><button class="btn" id="sendChat" type="submit" style="width:100%">إرسال السؤال</button></form><p class="small-note">يتطلب اتصالاً بالإنترنت وإعداد مفتاح الذكاء الاصطناعي على Netlify كمتغير بيئة سري. لا تضع المفتاح داخل ملفات الموقع.</p></div>
+<div class="card"><h3>📊 حلّل يومي</h3><div class="assistant-msg" id="assistantAdvice">حلّل إنجازاتك واحصل على اقتراح عملي لليوم.</div><button class="btn secondary" id="refreshAdvice" style="width:100%;margin-top:10px">حلّل يومي واقترح خطوة</button></div>
+</section>
+
+<section class="section" id="account">
+<h2>حسابك ومزامنة بياناتك</h2>
+<div class="card"><h3>☁️ حساب MY DAY الشخصي</h3>
+<div id="cloudStatus" class="assistant-msg">المزامنة السحابية غير مهيأة بعد. أضف إعدادات Firebase الخاصة بمشروعك لتفعيل الحساب والمزامنة.</div>
+<div class="card"><h3>ملفك الشخصي</h3><div class="field"><label>نوع الملف</label><select id="profileGender"><option value="male">رجال</option><option value="female">نساء</option></select></div><div class="field"><label>اسم العرض (اختياري)</label><input id="profileName" type="text" maxlength="40" placeholder="اكتب اسمك"></div><button class="btn secondary" id="saveProfile" style="width:100%">حفظ الملف الشخصي</button><p class="small-note">اختيار الملف يخصص أسلوب العرض والأهداف وخيارات التدريب، ويمكن تغييره في أي وقت.</p></div>
+<div id="accountForms">
+<div class="field"><label>البريد الإلكتروني</label><input id="accountEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field"><label>كلمة المرور</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل"></div>
+<div class="row"><button class="btn" id="signInBtn">تسجيل الدخول</button><button class="btn secondary" id="signUpBtn">إنشاء حساب</button></div>
+</div>
+<div id="signedInPanel" hidden><p id="signedInEmail" class="muted"></p><div class="row"><button class="btn" id="syncNowBtn">مزامنة الآن</button><button class="btn secondary" id="signOutBtn">تسجيل الخروج</button></div></div>
+<p class="small-note">بياناتك اليومية وسجل الإنجازات يُحفظان محلياً أولاً، ثم تتم مزامنتهما عند توفر الإنترنت وتسجيل الدخول. لا تشارك كلمة مرورك مع أي شخص.</p>
+</div>
+<div class="card"><h3>🔔 إشعارات التحفيز</h3><p class="muted">فعّل الإشعارات لتصلك رسائل تشجيع عند فتح التطبيق وتذكير داخل التطبيق بموعد العودة.</p><button class="btn" id="enableNotifications" style="width:100%">تفعيل الإشعارات</button><p class="small-note" id="notificationStatus">الإشعارات غير مفعّلة.</p></div>
+<div class="card"><h3>🔐 الخصوصية والاستعادة</h3><p class="muted">كل حساب يستطيع الوصول إلى بياناته فقط. يمكنك الاستمرار باستخدام التطبيق دون حساب، كما يمكنك تصدير نسخة احتياطية من صفحة إنجازاتي.</p></div>
+</section>
+
+<section class="section" id="stats">
+<h2>سجل إنجازاتك</h2>
+<div class="card"><h3>🔥 سلسلة الاستمرار</h3><div class="streak-number" id="streakCount">0 يوم</div><p class="muted" id="streakMessage">كل يوم تلتزم فيه يقوّي عادتك.</p><div class="bar"><i id="streakProgress" style="width:0%"></i></div></div><div class="card"><h3>ملخص اليوم</h3><div id="summary"></div></div>
+<div class="card"><h3>آخر 7 أيام</h3><div id="history"></div></div>
+<div class="card"><h3>النسخ الاحتياطي</h3><p class="muted">بياناتك محفوظة على هذا الجهاز. نزّل نسخة احتياطية لاستعادتها عند تغيير الجهاز أو المتصفح.</p>
+<div class="row"><button class="btn" id="export">تصدير بياناتي</button><button class="btn secondary" id="importBtn">استيراد نسخة</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
+</section>
+<footer>MY DAY · BUILD YOURSELF · بياناتك محفوظة على جهازك</footer>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="./firebase-config.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// First-run branded opening screen; never changes account or saved user data.
+(()=>{const splash=document.getElementById('splash');if(!splash)return;window.setTimeout(()=>splash.classList.add('hide'),1700);})();
+const dateKey=()=>new Date().toLocaleDateString('en-CA');
+const today=dateKey();
+const defaults={date:today,checks:{},water:0,pages:5,steps:10000,sleep:"22:00",wake:"05:00",reflection:"",goals:["","",""],prayerTimes:null,prayerCity:"",profileGender:"male",profileName:"",workoutType:"gym",workoutLevel:"beginner",workoutDays:3,workoutGoal:"strength",workoutPlan:[],workoutDone:{},workoutVersion:0};
+let data=load();
+function load(){try{let x=JSON.parse(localStorage.getItem("myday-data")||"null");if(!x)return {...defaults};return {...defaults,...x,checks:x.date===today?(x.checks||{}):{},water:x.date===today?(x.water||0):0,reflection:x.date===today?(x.reflection||""):"",goals:x.goals||["","",""]}}catch{return {...defaults}}}
+function save(){data.date=today;localStorage.setItem("myday-data",JSON.stringify(data));render();scheduleCloudSync()}
+const groups={
+prayers:["الفجر","الظهر","العصر","المغرب","العشاء"],
+adhkar:["أذكار الصباح","أذكار المساء"],
+sports:["تمارين منزلية","المشي اليومي"],
+sleep:["النوم في الموعد","الاستيقاظ في الموعد"],
+learning:["التعلم وتطوير المهارات","قراءة 20 دقيقة"]
+};
+const all=[...groups.prayers,"ورد القرآن",...groups.adhkar,...groups.sports,...groups.sleep,...groups.learning];
+function taskHTML(name){return `<label class="task"><input type="checkbox" data-task="${name}" ${data.checks[name]?"checked":""}>${name}</label>`}
+function renderGoals(){
+ const host=$("#goals");host.innerHTML=(data.goals||["","",""]).map((g,i)=>`<div class="goal"><input type="text" maxlength="80" data-goal="${i}" placeholder="الهدف ${i+1}" value="${String(g||"").replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}"><span class="pill">${i+1}/3</span></div>`).join("");
+ host.querySelectorAll('[data-goal]').forEach(el=>el.addEventListener('change',e=>{data.goals[Number(e.target.dataset.goal)]=e.target.value.trim();save()}));
+}
+function renderPrayerTimes(){
+ const host=$("#prayerTimes");const t=data.prayerTimes;
+ if(!t){host.innerHTML='<div class="muted">لم تُحمّل المواقيت بعد.</div>';return}
+ const names=[['الفجر','Fajr'],['الشروق','Sunrise'],['الظهر','Dhuhr'],['العصر','Asr'],['المغرب','Maghrib'],['العشاء','Isha']];
+ host.innerHTML=names.map(([ar,en])=>`<div class="prayer-time"><span class="muted">${ar}</span><b>${t[en]||'—'}</b></div>`).join('');
+ $("#prayerCity").textContent=data.prayerCity||'مواقيت محفوظة على الجهاز';
+}
+function renderLists(){
+$("#prayers").innerHTML=groups.prayers.map(taskHTML).join("");
+$("#adhkar").innerHTML=groups.adhkar.map(taskHTML).join("");
+$("#sports").innerHTML=groups.sports.map(taskHTML).join("");
+$("#sleepTasks").innerHTML=groups.sleep.map(taskHTML).join("");
+$("#learning").innerHTML=groups.learning.map(taskHTML).join("");
+$("#homePrayer").innerHTML=groups.prayers.map(taskHTML).join("");
+$("#homeWorship").innerHTML=["ورد القرآن",...groups.adhkar].map(taskHTML).join("");
+$("#homeSport").innerHTML=groups.sports.map(taskHTML).join("");
+$("#homeLearn").innerHTML=groups.learning.map(taskHTML).join("");
+$("#homeSleep").innerHTML=groups.sleep.map(taskHTML).join("");
+$$("[data-task]").forEach(el=>el.addEventListener("change",e=>{data.checks[e.target.dataset.task]=e.target.checked;save()}));
+}
+function render(){
+renderGoals();
+if(typeof renderWorkout==='function')renderWorkout();
+let done=all.filter(x=>data.checks[x]).length,pct=Math.round(done/all.length*100);
+$("#percent").textContent=pct+"%";$("#progress").style.width=pct+"%";$("#count").textContent=`${done} من ${all.length} مهمة مكتملة`;
+$("#waterStat").textContent=(data.water/1000).toFixed(2)+" L";$("#waterAmount").textContent=data.water;
+$("#waterProgress").style.width=Math.min(100,data.water/30)+"%";$("#waterRemain").textContent="المتبقي "+Math.max(0,3000-data.water)+" مل";
+$("#stepsStat").textContent=Number(data.steps||0).toLocaleString("en-US");$("#pagesStat").textContent=data.pages+" صفحات";
+$("#sleepStat").textContent=data.sleep;$("#wakeStat").textContent="القيام "+data.wake;
+$("#pages").value=data.pages;$("#steps").value=data.steps;$("#sleepTime").value=data.sleep;$("#wakeTime").value=data.wake;$("#reflection").value=data.reflection;
+$("#summary").innerHTML=`<p>المهام المكتملة: <b style="color:var(--gold)">${done}/${all.length}</b></p><p>الماء: <b>${(data.water/1000).toFixed(2)} لتر</b></p><p>الورد المستهدف: <b>${data.pages} صفحات</b></p>`;
+let hist=JSON.parse(localStorage.getItem("myday-history")||"{}");hist[today]={done,pct,water:data.water};localStorage.setItem("myday-history",JSON.stringify(hist));if(typeof renderStreak==='function')renderStreak();
+$("#history").innerHTML=Object.keys(hist).sort().reverse().slice(0,7).map(k=>`<div class="task"><span>${k}</span><span style="margin-right:auto;color:var(--gold)">${hist[k].pct}% · ${hist[k].done} مهام</span></div>`).join("")||"لا توجد بيانات بعد";
+let [sh,sm]=data.sleep.split(":").map(Number),[wh,wm]=data.wake.split(":").map(Number),mins=(wh*60+wm)-(sh*60+sm);if(mins<=0)mins+=1440;
+$("#sleepDuration").textContent=`المدة المخططة: ${Math.floor(mins/60)} ساعة و${mins%60} دقيقة`;
+}
+$$(".nav button").forEach(b=>b.addEventListener("click",()=>{$$(".nav button").forEach(x=>x.classList.toggle("active",x===b));$$(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));}));
+$("#today").textContent=new Intl.DateTimeFormat("ar", {weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date());
+document.addEventListener("click",e=>{let n=e.target.dataset.water;if(n){data.water=Math.min(10000,data.water+Number(n));save()}});
+$("#resetWater").onclick=()=>{data.water=0;save()};
+$("#pages").onchange=e=>{data.pages=Math.max(1,Number(e.target.value)||1);save()};
+$("#steps").onchange=e=>{data.steps=Math.max(0,Number(e.target.value)||0);save()};
+$("#sleepTime").onchange=e=>{data.sleep=e.target.value;save()};
+$("#wakeTime").onchange=e=>{data.wake=e.target.value;save()};
+$("#reflection").oninput=e=>{data.reflection=e.target.value;data.date=today;localStorage.setItem("myday-data",JSON.stringify(data));scheduleCloudSync()};
+async function getPrayerTimes(){
+ const btn=$("#locatePrayer"),city=$("#prayerCity");
+ if(!navigator.geolocation){city.textContent='المتصفح لا يدعم تحديد الموقع';return}
+ btn.disabled=true;btn.textContent='جارٍ التحديد…';city.textContent='نطلب إذن الوصول للموقع…';
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  try{const {latitude,longitude}=pos.coords;const url=`https://api.aladhan.com/v1/timings?latitude=${latitude}&longitude=${longitude}&method=10`;
+   const res=await fetch(url);if(!res.ok)throw new Error('network');const json=await res.json();if(json.code!==200)throw new Error('api');
+   data.prayerTimes=json.data.timings;data.prayerCity=json.data.meta.timezone||'موقعك الحالي';localStorage.setItem('myday-prayer-cache',JSON.stringify({times:data.prayerTimes,city:data.prayerCity,date:today}));save();renderPrayerTimes();city.textContent=data.prayerCity;
+  }catch{city.textContent='تعذر جلب المواقيت. تحقق من الإنترنت.';loadPrayerCache()}
+  btn.disabled=false;btn.textContent='تحديث موقعي';
+ },err=>{city.textContent=err.code===1?'لم تسمح بالوصول للموقع. فعّل الإذن من إعدادات المتصفح.':'تعذر تحديد الموقع.';
+loadPrayerCache();btn.disabled=false;btn.textContent='إعادة المحاولة';},{enableHighAccuracy:false,timeout:12000,maximumAge:3600000});
+}
+function loadPrayerCache(){try{const c=JSON.parse(localStorage.getItem('myday-prayer-cache')||'null');if(c&&c.times){data.prayerTimes=c.times;data.prayerCity=c.city+' · محفوظة';renderPrayerTimes()}}catch{}}
+$("#locatePrayer").onclick=getPrayerTimes;
+$("#refreshAdvice").onclick=()=>{
+ const done=all.filter(x=>data.checks[x]).length,pct=Math.round(done/all.length*100),water=Math.round(data.water/1000*10)/10;
+ const missed=all.filter(x=>!data.checks[x]);let msg='';
+ if(pct>=80)msg=`أداء ممتاز: أنجزت ${pct}% من مهامك. حافظ على التوازن ولا تنسَ الراحة.`;
+ else if(pct>=40)msg=`أنت في منتصف الطريق تقريباً (${pct}%). اختر مهمة واحدة غير مكتملة وابدأ بها الآن: ${missed[0]||'مراجعة أهدافك'}.`;
+ else msg=`ابدأ بخطوة صغيرة. أنجزت ${done} من ${all.length} مهمة. أنصحك أن تبدأ بـ${missed[0]||'أحد أهدافك الثلاثة'}.`;
+ if(data.water<1500)msg+=' شرب الماء حتى الآن '+water+' لتر؛ تابع شرب الماء تدريجياً.';
+ const goals=(data.goals||[]).filter(Boolean);if(goals.length)msg+=' أهدافك اليوم: '+goals.join('، ')+'.';
+ $("#assistantAdvice").textContent=msg;
+};
+// V6 workout plans, streaks, chat and notifications. Existing storage keys remain unchanged.
+const workoutTemplates={
+ gym:{3:[['اليوم 1 · دفع (صدر وكتف وترايسبس)','بنش برس 3×8-10\nضغط كتف 3×10\nتفتيح صدر 3×12\nترايسبس كيبل 3×12'],['اليوم 2 · سحب (ظهر وبايسبس)','سحب علوي 3×10\nتجديف 3×10\nرفرفة خلفية 3×12\nبايسبس 3×12'],['اليوم 3 · أرجل وبطن','سكوات 3×8-10\nضغط أرجل 3×12\nرومانيان ديدلفت 3×10\nتمارين بطن 3 جولات']],4:[['اليوم 1 · صدر وترايسبس','بنش برس 3×8-10\nضغط مائل 3×10\nتفتيح 3×12\nترايسبس 3×12'],['اليوم 2 · ظهر وبايسبس','سحب علوي 3×10\nتجديف 3×10\nسحب أرضي 3×12\nبايسبس 3×12'],['اليوم 3 · أرجل','سكوات 3×8\nضغط أرجل 3×12\nثني خلفية 3×12\nسمانة 3×15'],['اليوم 4 · أكتاف وبطن','ضغط كتف 3×10\nرفرفة جانبية 3×12\nرفرفة خلفية 3×12\nبطن 3 جولات']],5:[['اليوم 1 · صدر','بنش برس 3×8-10\nضغط مائل 3×10\nتفتيح 3×12'],['اليوم 2 · ظهر','سحب علوي 3×10\nتجديف 3×10\nسحب أرضي 3×12'],['اليوم 3 · أرجل','سكوات 3×8\nضغط أرجل 3×12\nخلفية 3×12'],['اليوم 4 · أكتاف','ضغط كتف 3×10\nرفرفة جانبية 3×12\nرفرفة خلفية 3×12'],['اليوم 5 · ذراع وبطن','بايسبس 3×12\nترايسبس 3×12\nبطن 3 جولات']]},
+ home:{3:[['اليوم 1 · جسم كامل','سكوات وزن الجسم 3×12\nضغط 3×8 (على الركب عند الحاجة)\nجسر الحوض 3×15\nبلانك 3×20 ثانية'],['اليوم 2 · لياقة وحركة','مشي سريع 20 دقيقة\nصعود درج 5 دقائق\nإطالات 8 دقائق'],['اليوم 3 · قوة منزلية','اندفاع 3×10\nضغط كتف حائط 3×10\nسوبرمان 3×12\nبلانك جانبي 2×20 ثانية']],4:[['اليوم 1 · الجزء العلوي','ضغط 3×8\nضغط كتف حائط 3×10\nتمرين ظهر بحقيبة خفيفة 3×12'],['اليوم 2 · الجزء السفلي','سكوات 3×12\nاندفاع 3×10\nجسر الحوض 3×15'],['اليوم 3 · لياقة','مشي سريع 25 دقيقة\nدرج 5 دقائق\nإطالات'],['اليوم 4 · جسم كامل','ضغط 3×8\nسكوات 3×12\nسوبرمان 3×12\nبلانك 3 جولات']],5:[['اليوم 1 · صدر وذراع','ضغط 3×8\nضغط مائل على طاولة 3×10\nتمديد ترايسبس 3×12'],['اليوم 2 · أرجل','سكوات 3×12\nاندفاع 3×10\nسمانة 3×15'],['اليوم 3 · مشي ولياقة','مشي سريع 30 دقيقة'],['اليوم 4 · ظهر وكتف','سحب حقيبة 3×12\nسوبرمان 3×12\nضغط كتف حائط 3×10'],['اليوم 5 · جسم كامل','سكوات 3×12\nضغط 3×8\nبلانك 3 جولات']]}};
+function workoutPlanFromTemplate(){const typ=data.workoutType||'gym',days=Number(data.workoutDays||3),list=workoutTemplates[typ][days]||workoutTemplates[typ][3];data.workoutPlan=list.map((x,i)=>({id:'d'+Date.now()+i,title:x[0],exercises:x[1]}));data.workoutDone={};save()}
+function renderWorkout(){if((data.workoutVersion||0)<6){if(!Array.isArray(data.workoutPlan)||!data.workoutPlan.length){const starter=workoutTemplates[data.workoutType||'gym'][Number(data.workoutDays||3)];data.workoutPlan=starter.map((x,i)=>({id:'starter'+i,title:x[0],exercises:x[1]}));}data.workoutVersion=6;localStorage.setItem('myday-data',JSON.stringify(data));}const plan=data.workoutPlan||[];$('#workoutLevel').value=data.workoutLevel||'beginner';$('#workoutDays').value=String(data.workoutDays||3);$('#workoutGoal').value=data.workoutGoal||'strength';$('#gymMode').className='btn '+(data.workoutType==='gym'?'':'secondary');$('#homeMode').className='btn '+(data.workoutType==='home'?'':'secondary');$('#workoutPlan').innerHTML=plan.map((d,i)=>`<div class="workout-day" data-day="${i}"><div class="workout-day-head"><input type="text" data-day-title="${i}" value="${escHTML(d.title)}"><button class="btn secondary small remove-day" data-remove-day="${i}" type="button">حذف</button></div><textarea data-day-exercises="${i}" placeholder="اكتب التمارين، المجموعات والتكرارات">${escHTML(d.exercises)}</textarea></div>`).join('')||'<p class="muted">اختر نوع التدريب ثم أنشئ جدولك.</p>';$('#workoutChecks').innerHTML=plan.map((d,i)=>`<label class="task"><input type="checkbox" data-workout-done="${i}" ${data.workoutDone&&data.workoutDone[d.id]?'checked':''}> ${escHTML(d.title)}</label>`).join('')||'<p class="muted">لا يوجد جدول بعد.</p>';$('#workoutPlan').querySelectorAll('[data-day-title],[data-day-exercises]').forEach(el=>el.addEventListener('change',()=>{const i=Number(el.dataset.dayTitle??el.dataset.dayExercises);if(el.dataset.dayTitle!==undefined)data.workoutPlan[i].title=el.value;else data.workoutPlan[i].exercises=el.value;save()}));$('#workoutPlan').querySelectorAll('[data-remove-day]').forEach(b=>b.addEventListener('click',()=>{data.workoutPlan.splice(Number(b.dataset.removeDay),1);save()}));$('#workoutChecks').querySelectorAll('[data-workout-done]').forEach(el=>el.addEventListener('change',()=>{const d=data.workoutPlan[Number(el.dataset.workoutDone)];data.workoutDone=data.workoutDone||{};data.workoutDone[d.id]=el.checked;save()}));}
+function escHTML(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#gymMode').onclick=()=>{data.workoutType='gym';save()};$('#homeMode').onclick=()=>{data.workoutType='home';save()};$('#applyWorkout').onclick=()=>{data.workoutLevel=$('#workoutLevel').value;data.workoutDays=Number($('#workoutDays').value);data.workoutGoal=$('#workoutGoal').value;workoutPlanFromTemplate()};$('#addWorkoutDay').onclick=()=>{data.workoutPlan=data.workoutPlan||[];data.workoutPlan.push({id:'custom'+Date.now(),title:'يوم إضافي · صدر',exercises:'بنش برس 3×8-10\nضغط مائل 3×10\nتفتيح صدر 3×12'});save()};$('#resetWorkout').onclick=()=>{if(confirm('استعادة الجدول المقترح؟ سيتم استبدال تعديلات جدول الرياضة فقط.'))workoutPlanFromTemplate()};
+// Profile choices and persistence inside the existing myday-data record.
+$('#profileGender').value=data.profileGender||'male';$('#profileName').value=data.profileName||'';$('#saveProfile').onclick=()=>{data.profileGender=$('#profileGender').value;data.profileName=$('#profileName').value.trim();save();alert('تم حفظ ملفك الشخصي.')};
+// Daily streak calculated from completed habits in the existing history record.
+function renderStreak(){const hist=historyData();let d=new Date(),count=0;const key=x=>x.toLocaleDateString('en-CA');if(!hist[key(d)]||hist[key(d)].done===0)d.setDate(d.getDate()-1);for(let i=0;i<400;i++){const h=hist[key(d)];if(!h||h.done<1)break;count++;d.setDate(d.getDate()-1)}$('#streakCount').textContent=count+' '+(count===1?'يوم':'أيام');$('#streakMessage').textContent=count>=7?'🔥 أسبوع كامل من الالتزام! استمر على نفس النسق.':count>0?'رائع! حافظ على عادتك غداً لتطويل السلسلة.':'ابدأ اليوم، وأضف أول يوم إلى سلسلتك.';$('#streakProgress').style.width=Math.min(100,count/7*100)+'%'}
+// Online AI assistant: Netlify Function keeps the API key server-side.
+const chatKey='myday-chat-v1';let chatHistory=[];try{chatHistory=JSON.parse(localStorage.getItem(chatKey)||'[]')}catch{};function addChat(role,content,cls=role){const el=document.createElement('div');el.className='chat-bubble '+cls;el.textContent=content;$('#chatMessages').appendChild(el);$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight}function drawChat(){const box=$('#chatMessages');box.innerHTML='';if(!chatHistory.length)addChat('assistant','مرحباً بك. اسألني عن الرياضة أو تنظيم يومك أو التعلم أو أي موضوع تريد فهمه. أستطيع البحث عن المعلومات الحديثة عند الحاجة.','bot');else chatHistory.slice(-20).forEach(m=>addChat(m.role,m.content,m.role==='assistant'?'bot':'user'))}drawChat();async function requireUserToken(){if(!cloudUser)throw new Error('سجّل الدخول إلى حساب MY DAY أولاً لاستخدام المساعد.');return await cloudUser.getIdToken()}$('#chatForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('#chatInput'),message=input.value.trim();if(!message)return;chatHistory.push({role:'user',content:message});chatHistory=chatHistory.slice(-20);addChat('user',message,'user');input.value='';localStorage.setItem(chatKey,JSON.stringify(chatHistory));$('#sendChat').disabled=true;$('#aiStatus').textContent='يفكر الآن…';const waiting=document.createElement('div');waiting.className='chat-bubble bot wait';waiting.textContent='جارٍ إعداد الإجابة…';$('#chatMessages').appendChild(waiting);try{const context=`بيانات المستخدم في MY DAY: الملف ${data.profileGender==='female'?'نساء':'رجال'}، الهدف ${data.workoutGoal||'غير محدد'}، نوع الرياضة ${data.workoutType==='home'?'منزل':'نادي'}، مستوى النشاط ${data.workoutLevel||'غير محدد'}. أجب بالعربية الواضحة وبأسلوب مختصر عملي.`;const res=await fetch('/.netlify/functions/assistant',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${await requireUserToken()}`},body:JSON.stringify({messages:chatHistory,context,firebaseApiKey:window.MYDAY_FIREBASE_CONFIG?.apiKey})});const payload=await res.json();if(!res.ok)throw new Error(payload.error||'تعذر الاتصال بالمساعد');const answer=payload.answer||'لم تصل إجابة نصية.';waiting.remove();chatHistory.push({role:'assistant',content:answer});chatHistory=chatHistory.slice(-20);localStorage.setItem(chatKey,JSON.stringify(chatHistory));addChat('assistant',answer,'bot');$('#aiStatus').textContent='متصل';}catch(err){waiting.textContent='تعذر الاتصال الآن: '+err.message+' — تأكد من إعداد وظيفة Netlify ومفتاح API.';$('#aiStatus').textContent='غير متصل';}finally{$('#sendChat').disabled=false;}});
+// Motivational browser notifications. Persistent push while the app is closed needs a push service.
+$('#enableNotifications').onclick=async()=>{if(!('Notification'in window)){ $('#notificationStatus').textContent='هذا المتصفح لا يدعم الإشعارات.';return}const permission=await Notification.requestPermission();if(permission==='granted'){localStorage.setItem('myday-notifications','yes');$('#notificationStatus').textContent='تم تفعيل الإشعارات لهذا المتصفح.';new Notification('MY DAY ✦',{body:'خطوة صغيرة اليوم تصنع فرقاً كبيراً. ارجع لهدفك الآن!'})}else $('#notificationStatus').textContent='لم يتم منح إذن الإشعارات.'};if(localStorage.getItem('myday-notifications')==='yes'&&'Notification'in window&&Notification.permission==='granted')$('#notificationStatus').textContent='الإشعارات مفعّلة.';
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>{$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='workout'));$$('.section').forEach(x=>x.classList.toggle('active',x.id==='workout'))}));
+
+loadPrayerCache();
+$("#export").onclick=()=>{let blob=new Blob([JSON.stringify({today:data,history:JSON.parse(localStorage.getItem("myday-history")||"{}")},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-day-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("#importBtn").onclick=()=>$("#importFile").click();
+$("#importFile").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(x.today){data={...defaults,...x.today,date:today};localStorage.setItem("myday-data",JSON.stringify(data));if(x.history)localStorage.setItem("myday-history",JSON.stringify(x.history));renderLists();render();alert("تم استيراد النسخة")}else alert("ملف النسخة غير صالح")}catch{alert("تعذر قراءة الملف")}};
+
+// Firebase account + private cloud backup. Local storage remains the primary offline cache.
+let cloudApp=null, cloudAuth=null, cloudDb=null, cloudUser=null, syncTimer=null, cloudReady=false;
+function setCloudStatus(message){const el=$("#cloudStatus");if(el)el.textContent=message}
+function initCloud(){
+ const cfg=window.MYDAY_FIREBASE_CONFIG;
+ if(!cfg||!cfg.apiKey||String(cfg.apiKey).includes('YOUR_')){setCloudStatus('المزامنة السحابية غير مهيأة بعد. يلزم إنشاء مشروع Firebase وإضافة بيانات الإعداد في firebase-config.js. التطبيق يعمل محلياً بصورة طبيعية.');return}
+ try{cloudApp=firebase.initializeApp(cfg);cloudAuth=firebase.auth();cloudDb=firebase.firestore();cloudReady=true;
+ cloudAuth.onAuthStateChanged(async user=>{cloudUser=user||null;updateAccountUI();if(user){setCloudStatus('تم تسجيل الدخول. جارٍ فحص النسخة السحابية…');await initialCloudLoad()}else setCloudStatus('لم تسجل الدخول. بياناتك محفوظة على هذا الجهاز فقط حتى تسجيل الدخول.')});
+ }catch(e){setCloudStatus('تعذر تهيئة خدمة الحساب. راجع إعدادات Firebase.');console.error(e)}
+}
+function updateAccountUI(){const signed=!!cloudUser;$('#accountForms').hidden=signed;$('#signedInPanel').hidden=!signed;if(signed)$('#signedInEmail').textContent='مسجل الدخول: '+cloudUser.email}
+function historyData(){try{return JSON.parse(localStorage.getItem('myday-history')||'{}')}catch{return {}}}
+function mergeHistory(a,b){return {...(a||{}),...(b||{})}}
+async function initialCloudLoad(){
+ try{const ref=cloudDb.collection('users').doc(cloudUser.uid).collection('appdata').doc('main');const snap=await ref.get();
+  if(!snap.exists){await uploadCloud();setCloudStatus('تم إنشاء النسخة السحابية ورفع بيانات هذا الجهاز بنجاح.');return}
+  const remote=snap.data()||{};const hasLocal=!!localStorage.getItem('myday-data');
+  if(hasLocal){const restore=confirm('وجدنا نسخة سحابية لهذا الحساب. اضغط موافق لاستعادة النسخة السحابية على هذا الجهاز، أو إلغاء للاحتفاظ ببيانات هذا الجهاز ورفعها للسحابة.');if(restore){if(remote.data){data={...defaults,...remote.data};localStorage.setItem('myday-data',JSON.stringify(data))}if(remote.history)localStorage.setItem('myday-history',JSON.stringify(mergeHistory(historyData(),remote.history)));renderLists();render();setCloudStatus('تمت استعادة بياناتك من السحابة.')}else{await uploadCloud();setCloudStatus('تم رفع بيانات هذا الجهاز إلى حسابك.')}}
+  else{if(remote.data){data={...defaults,...remote.data};localStorage.setItem('myday-data',JSON.stringify(data))}if(remote.history)localStorage.setItem('myday-history',JSON.stringify(remote.history));renderLists();render();setCloudStatus('تمت استعادة بياناتك من السحابة.')}
+ }catch(e){setCloudStatus('تعذرت قراءة النسخة السحابية. تحقق من اتصال الإنترنت وقواعد أمان Firestore.');console.error(e)}
+}
+async function uploadCloud(){if(!cloudUser||!cloudReady)return;const payload={data:JSON.parse(localStorage.getItem('myday-data')||'{}'),history:historyData(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await cloudDb.collection('users').doc(cloudUser.uid).collection('appdata').doc('main').set(payload,{merge:true})}
+function scheduleCloudSync(){if(!cloudUser||!cloudReady)return;clearTimeout(syncTimer);setCloudStatus('تم حفظ التغييرات على الجهاز. المزامنة السحابية قيد الانتظار…');syncTimer=setTimeout(async()=>{try{await uploadCloud();setCloudStatus('تم حفظ بياناتك ومزامنتها سحابياً بنجاح.')}catch(e){setCloudStatus('حُفظت بياناتك على الجهاز، لكن تعذرت المزامنة الآن. ستتمكن من المحاولة لاحقاً.');console.error(e)}},1400)}
+async function signIn(){if(!cloudReady){alert('المزامنة لم تُجهّز بعد. أكمل إعداد Firebase أولاً.');return}try{await cloudAuth.signInWithEmailAndPassword($('#accountEmail').value.trim(),$('#accountPassword').value)}catch(e){alert(firebaseError(e))}}
+async function signUp(){if(!cloudReady){alert('المزامنة لم تُجهّز بعد. أكمل إعداد Firebase أولاً.');return}try{await cloudAuth.createUserWithEmailAndPassword($('#accountEmail').value.trim(),$('#accountPassword').value);alert('تم إنشاء الحساب. احتفظ بكلمة المرور في مكان آمن.')}catch(e){alert(firebaseError(e))}}
+function firebaseError(e){const m={'auth/invalid-email':'البريد الإلكتروني غير صحيح.','auth/weak-password':'كلمة المرور ضعيفة؛ استخدم 6 أحرف على الأقل.','auth/email-already-in-use':'هذا البريد مسجل بالفعل.','auth/user-not-found':'لا يوجد حساب بهذا البريد.','auth/wrong-password':'كلمة المرور غير صحيحة.','auth/invalid-credential':'بيانات تسجيل الدخول غير صحيحة.','auth/network-request-failed':'تحقق من اتصال الإنترنت.'};return m[e.code]||'تعذر إكمال العملية: '+(e.message||'خطأ غير معروف')}
+$('#signInBtn').onclick=signIn;$('#signUpBtn').onclick=signUp;
+$('#syncNowBtn').onclick=async()=>{try{await uploadCloud();setCloudStatus('اكتملت المزامنة بنجاح.')}catch(e){setCloudStatus('تعذرت المزامنة. تحقق من الإنترنت.')}};
+$('#signOutBtn').onclick=async()=>{if(cloudAuth)await cloudAuth.signOut()};
+initCloud();
+
+renderGoals();renderLists();render();renderPrayerTimes();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
